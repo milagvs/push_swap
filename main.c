@@ -2,21 +2,26 @@
 
 int main(int argc, char **argv)
 {
-    int i;
     t_stack *a;
+    t_stack *b;
 
-    i = 1;
     a = NULL;
+    b = NULL;
     if (argc == 1)
         return (0);
-    while (i < argc)
+    if (init_stack(argc, argv, &a))
     {
-        if (!is_valid_number(argv[i]))
-        {
-            write(2, "Error\n", 6);
-            return (1);
-        }
-        i++;
+        write(2, "Error\n", 6);
+        return (1);
     }
+    if (is_sorted(a))
+    {
+        free_stack(&a);
+        return (0);
+    }
+    sort_adaptive(&a, &b);
+    print_stack(a);
+    free_stack(&a);
+    free_stack(&b);
     return (0);
 }

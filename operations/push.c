@@ -10,6 +10,7 @@ void    pa(t_stack **a, t_stack **b)
     *b = temp->next;
     temp->next = *a;
     *a = temp;
+    write(1, "pa\n", 3);
 }
 
 void    pb(t_stack **a, t_stack **b)
@@ -22,4 +23,5 @@ void    pb(t_stack **a, t_stack **b)
     *a = temp->next;
     temp->next = *b;
     *b = temp;
+    write(1, "pb\n", 3);
 }

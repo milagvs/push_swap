@@ -1,5 +1,20 @@
 #include "push_swap.h"
 
+void    print_stack(t_stack *stack)
+{
+    t_stack *current;
+
+    current = stack;
+    while (current)
+    {
+        ft_putnbr(current->value);
+        write(1, ":", 1);
+        ft_putnbr(current->index);
+        write(1, "\n", 1);
+        current = current->next;
+    }   
+}
+
 void ft_putnbr(long n)
 {
     if (n < 0)
@@ -15,19 +30,36 @@ void ft_putnbr(long n)
     }
 }
 
-void    print_stack(t_stack *stack)
+int ft_isdigit(int c)
 {
-    t_stack *current;
-
-    current = stack;
-    while (current)
-    {
-        ft_putnbr(current->value);
-        write(1, "\n", 1);
-        current = current->next;
-    }
-    
+    return (c >= '0' && c <= '9');
 }
+
+int ft_atoi(const char *nptr)
+{
+    int i;
+    int sign;
+    long num;
+
+    i = 0;
+    sign = 1;
+    num = 0;
+    while (nptr[i] == ' ' || (nptr[i] >= 9 && nptr[i] <= 13))
+        i++;
+    if (nptr[i] == '-' || nptr[i] == '+')
+    {
+        if (nptr[i] == '-')
+            sign = -1;
+        i++;
+    }
+    while (nptr[i] >= '0' && nptr[i] <= '9')
+    {
+        num = num * 10 + (nptr[i] - '0');
+        i++;
+    }
+    return ((int)(num * sign));
+}
+
 /*int main(void)(PA, PB)
 {
     t_stack *a;

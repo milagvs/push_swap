@@ -1,49 +1,48 @@
+
 #include "push_swap.h"
 
-void    rra(t_stack **a)
+static void reverse_rotate_stack(t_stack **stack)
 {
     t_stack *temp;
     t_stack *current;
     t_stack *first;
 
-    if (!*a || !(*a)->next)
+    if (!*stack || !(*stack)->next)
         return ;
-    temp = *a;
-    first = *a;
-    current = (*a)->next;
+    temp = *stack;
+    first = *stack;
+    current = (*stack)->next;
     while (current->next)
     {
         temp = current;
         current = current->next;
     }
     temp->next = NULL;
-    *a = current;
+    *stack = current;
     current->next = first;
+}
+
+void    rra(t_stack **a)
+{
+    if (!*a || !(*a)->next)
+        return ;
+    reverse_rotate_stack(a);
+    write(1, "rra\n", 4);
 }
 
 void    rrb(t_stack **b)
 {
-    t_stack *temp;
-    t_stack *current;
-    t_stack *first;
-
     if (!*b || !(*b)->next)
         return ;
-    temp = *b;
-    first = *b;
-    current = (*b)->next;
-    while (current->next)
-    {
-        temp = current;
-        current = current->next;
-    }
-    temp->next = NULL;
-    *b = current;
-    current->next = first;
+    reverse_rotate_stack(b);
+    write(1, "rrb\n", 4);
 }
 
 void    rrr(t_stack **a, t_stack **b)
 {
-    rra(a);
-    rrb(b);
+    if (!*a || !(*a)->next || !*b || !(*b)->next)
+        return ;
+    reverse_rotate_stack(a);
+    reverse_rotate_stack(b);
+    write(1, "rrr\n", 4);
 }

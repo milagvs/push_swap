@@ -1,31 +1,38 @@
 #include "push_swap.h"
 
-void    sa(t_stack **a)
+static void swap_stack(t_stack **stack)
 {
     t_stack *temp;
 
-    if (!*a || !(*a)->next)
+    if (!*stack || !(*stack)->next)
         return ;
-    temp = *a;
-    *a = temp->next;
-    temp->next = (*a)->next;
-    (*a)->next = temp;
+    temp = *stack;
+    *stack = temp->next;
+    temp->next = (*stack)->next;
+    (*stack)->next = temp;
 }
 
-void    sb(t_stack **b)
+void sa(t_stack **a)
 {
-    t_stack *temp;
+    if (!*a || !(*a)->next)
+        return ;
+    swap_stack(a);
+    write(1, "sa\n", 3);
+}
 
+void sb(t_stack **b)
+{
     if (!*b || !(*b)->next)
         return ;
-    temp = *b;
-    *b = temp->next;
-    temp->next = (*b)->next;
-    (*b)->next = temp;
+    swap_stack(b);
+    write(1, "sb\n", 3);
 }
 
 void ss(t_stack **a, t_stack **b)
 {
-    sa(a);
-    sb(b);
+    if (!*a || !(*a)->next || !*b || !(*b)->next)
+        return ;
+    swap_stack(a);
+    swap_stack(b);
+    write(1, "ss\n", 3);
 }
